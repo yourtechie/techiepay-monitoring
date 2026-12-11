@@ -1,0 +1,65 @@
+
+groups:
+  - name: techiepay-alerts
+    rules:
+
+      - alert: ApplicationDown
+        expr: up{job="payment_api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Payment API metrics unavailable"
+
+      - alert: InfrastructureMetricsUnavailable
+        expr: up{job="application_server"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application server metrics unavailable"
+
+      - alert: HighCPUUsage
+        expr: |
+          100 * (1 - avg by(instance) (
+            rate(node_cpu_seconds_total{mode="idle"}[1m])
+          )) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU utilization exceeds 80 percent"
+
+      - alert: HighMemoryUsage
+        expr: |
+          100 * (
+            1 - node_memory_MemAvailable_bytes /
+            node_memory_MemTotal_bytes
+          ) > 85
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memory utilization exceeds 85 percent"
+
+      - alert: HighPaymentErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{
+              route="/api/payment",
+              status_code=~"5.."
+            }[1m]))
+            /
+            sum(rate(http_requests_total{
+              route="/api/payment"
+            }[1m]))
+          ) > 0.05
+          and
+          sum(rate(http_requests_total{
+            route="/api/payment"
+          }[1m])) > 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Payment error rate exceeds 5 percent"

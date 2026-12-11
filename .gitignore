@@ -1,0 +1,88 @@
+
+# ==========================================
+# Terraform
+# ==========================================
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Allow example variable files
+!*.tfvars.example
+
+# ==========================================
+# Ansible
+# ==========================================
+ansible/inventory.ini
+*.retry
+ansible.log
+.vault_pass
+vault_password.txt
+secrets.yml
+
+# ==========================================
+# AWS Credentials and SSH Keys
+# ==========================================
+.aws/
+.ssh/
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519
+credentials
+
+# ==========================================
+# Environment Variables
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# Node.js
+# ==========================================
+node_modules/
+npm-debug.log*
+coverage/
+
+# ==========================================
+# Python
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ==========================================
+# Monitoring Data
+# ==========================================
+prometheus_data/
+grafana_data/
+alertmanager_data/
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+*.log
+*.tmp
+*.swp
+
+# ==========================================
+# IDE and Operating System
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
